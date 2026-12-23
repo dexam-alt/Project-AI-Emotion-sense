@@ -1,0 +1,30 @@
+{
+  "name": "emotion-sense",
+  "version": "1.4.0",
+  "description": "Chatbot deteksi emosi wajah dari foto, berjalan 100% di localhost",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "node scripts/copy-vendor.js",
+    "download-models": "node scripts/download-models.js",
+    "check-models": "node scripts/download-models.js --check",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check-ai": "node scripts/check-ai.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@vladmandic/face-api": "^1.7.12",
+    "better-sqlite3": "^12.0.0",
+    "bcryptjs": "^2.4.3",
+    "chart.js": "^4.4.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.0"
+  }
+}

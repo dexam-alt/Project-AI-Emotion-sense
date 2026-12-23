@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaturan - Emotion Sense</title>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/common.js"></script>
+</head>
+<body>
+<div id="app-header"></div>
+<main class="container" style="max-width:760px">
+  <h1 class="page-title">Pengaturan &amp; privasi</h1>
+  <section class="section glass">
+    <h2>Privasi foto</h2>
+    <label class="switch"><span><strong>Simpan foto ke server</strong><br><span class="muted">Nonaktif (default): hanya hasil analisis yang disimpan, fotonya tidak. Jika aktif, foto berikutnya disimpan di folder uploads pada komputer ini.</span></span><input type="checkbox" id="savePhoto" aria-label="Simpan foto ke server"></label>
+  </section>
+  <section class="section glass">
+    <h2>Ubah password</h2>
+    <form id="pwForm" novalidate>
+      <div class="field"><label for="curPw">Password saat ini</label><input id="curPw" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="newPw">Password baru (minimal 8 karakter)</label><input id="newPw" type="password" autocomplete="new-password"></div>
+      <p id="pwMsg" class="form-error" role="alert"></p>
+      <button class="btn primary" type="submit">Simpan password</button>
+    </form>
+  </section>
+  <section class="section glass">
+    <h2>Asisten AI (Ollama lokal)</h2>
+    <p class="muted">Pilih model Ollama yang sudah terpasang, atur URL server dan batas waktu jawaban. Perubahan disimpan di <code>data/ai.json</code> dan langsung berlaku tanpa menyunting <code>.env</code>.</p>
+    <div class="field"><label for="aiStatus">Status saat ini</label><div id="aiStatus" class="muted">Memuat...</div></div>
+    <div class="field"><label for="ollamaModel">Model Ollama</label><input id="ollamaModel" type="text" list="ollamaModelList" placeholder="llama3.2"><datalist id="ollamaModelList"></datalist></div>
+    <div class="field"><label for="ollamaUrl">URL Ollama</label><input id="ollamaUrl" type="text" placeholder="http://127.0.0.1:11434"></div>
+    <div class="field"><label for="aiTimeout">Batas waktu jawaban (ms)</label><input id="aiTimeout" type="number" min="3000" max="600000" step="1000"></div>
+    <p id="aiMsg" class="form-error" role="alert"></p>
+    <div class="row">
+      <button id="aiTest" class="btn" type="button">Cek model</button>
+      <button id="aiSave" class="btn primary" type="button">Simpan pengaturan AI</button>
+    </div>
+    <p id="modelListMsg" class="muted" style="margin:.6rem 0 0"></p>
+  </section>
+  <section class="section glass">
+    <h2>Cadangkan data</h2>
+    <p class="muted">Unduh salinan lengkap database SQLite (<code>data/emotion_sense.db</code>): riwayat analisis, chat, dan akun.</p>
+    <a id="backupBtn" class="btn" href="/api/settings/backup" download>Unduh backup database</a>
+  </section>
+  <section class="section glass">
+    <h2>Hapus data</h2>
+    <p class="muted">Menghapus seluruh riwayat analisis, riwayat chat, dan foto yang tersimpan. Akunmu tetap ada. Tindakan ini tidak bisa dibatalkan.</p>
+    <button id="wipe" class="btn danger" type="button">Hapus semua data saya</button>
+  </section>
+  <section class="section glass">
+    <h2>Tentang hasil analisis</h2>
+    <p class="muted">Deteksi emosi berjalan di browser dan hasilnya hanya perkiraan untuk hiburan. Pencahayaan, sudut wajah, dan ekspresi yang ambigu dapat memengaruhi hasil.</p>
+  </section>
+</main>
+<script src="/js/settings.js"></script>
+</body>
+</html>

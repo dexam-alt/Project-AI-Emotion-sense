@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk - Emotion Sense</title>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/common.js"></script>
+</head>
+<body>
+<main class="auth-wrap">
+  <section class="auth-card glass">
+    <div id="brand"></div>
+    <p class="tag">Unggah foto, aku baca ekspresinya.</p>
+    <form id="authForm" data-mode="login" novalidate>
+      <p id="formOk" class="form-ok"></p>
+      <div class="field"><label for="identifier">Username atau email</label><input id="identifier" name="identifier" type="text" autocomplete="username" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <p id="formError" class="form-error" role="alert"></p>
+      <button class="btn primary" type="submit">Masuk</button>
+    </form>
+    <p class="auth-foot">Belum punya akun? <a href="/register">Daftar</a></p>
+  </section>
+</main>
+<script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat - Emotion Sense</title>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/common.js"></script>
+</head>
+<body>
+<div id="app-header"></div>
+<main class="container">
+  <div class="chat-shell">
+    <section id="chatPanel" class="chat-panel glass" aria-label="Percakapan">
+      <div class="chat-head">
+        <strong>Percakapan</strong>
+        <div class="head-actions">
+          <label class="mode-pick" title="Ketat: paling sedikit salah deteksi (misalnya tangan dikira wajah). Seimbang: memindai per bagian foto, cocok untuk foto grup. Sensitif: menangkap wajah kecil atau buram, tetapi lebih mungkin salah deteksi.">
+            <span class="muted">Deteksi</span>
+            <select id="modeSelect" class="select-small" aria-label="Mode deteksi wajah">
+              <option value="ketat">Ketat</option>
+              <option value="seimbang">Seimbang</option>
+              <option value="sensitif">Sensitif</option>
+            </select>
+          </label>
+          <button type="button" id="searchToggle" class="btn small" aria-pressed="false">Cari</button>
+          <button type="button" id="selectBtn" class="btn small" aria-pressed="false">Pilih pesan</button>
+          <span id="aiBadge" class="status hidden"></span>
+          <span id="modelStatus" class="status">Memuat model...</span>
+        </div>
+      </div>
+      <div id="searchBar" class="search-bar hidden">
+        <input id="searchInput" type="search" maxlength="100" placeholder="Cari teks di riwayat chat..." aria-label="Cari riwayat chat">
+        <button type="button" id="searchBtn" class="btn small primary">Cari</button>
+        <button type="button" id="searchClear" class="btn small">Tutup</button>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="searchResults" class="messages hidden" aria-live="polite"></div>
+      <div id="selectBar" class="select-bar hidden" role="toolbar" aria-label="Aksi untuk pesan terpilih">
+        <span id="selCount" class="sel-count">0 dipilih</span>
+        <label id="alsoWrap" class="check hidden"><input type="checkbox" id="alsoAnalyses"> Hapus juga datanya di Dashboard</label>
+        <span class="spacer"></span>
+        <button type="button" id="selAll" class="btn small">Pilih semua</button>
+        <button type="button" id="selCancel" class="btn small">Batal</button>
+        <button type="button" id="selDelete" class="btn small danger" disabled>Hapus</button>
+      </div>
+      <div class="quick" id="quick"></div>
+      <div id="preview"></div>
+      <form id="composer" class="composer" autocomplete="off">
+        <button type="button" id="pickBtn" class="btn icon" title="Unggah foto" aria-label="Unggah foto"></button>
+        <button type="button" id="camBtn" class="btn icon" title="Ambil dari kamera" aria-label="Ambil dari kamera"></button>
+        <input id="textInput" class="chat-input" type="text" maxlength="2000" placeholder="Ketik pesan, atau kirim foto wajahmu..." aria-label="Pesan">
+        <button type="submit" id="sendBtn" class="btn primary icon" title="Kirim" aria-label="Kirim"></button>
+        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden">
+        <input id="camFallback" type="file" accept="image/*" capture="user" class="hidden">
+      </form>
+    </section>
+  </div>
+</main>
+
+<div id="camModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Ambil foto dari kamera">
+  <div class="box">
+    <video id="camVideo" autoplay playsinline muted></video>
+    <p class="muted" style="margin:.6rem 0 0">Posisikan wajah di tengah, lalu ambil satu foto. Kamera dimatikan setelah itu.</p>
+    <div class="row">
+      <button type="button" id="closeCamBtn" class="btn">Batal</button>
+      <button type="button" id="snapBtn" class="btn primary">Ambil foto</button>
+    </div>
+  </div>
+</div>
+
+<div id="delModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+  <div class="box">
+    <h3 id="delTitle" style="margin:0 0 .5rem">Hapus pesan terpilih?</h3>
+    <p id="delText" class="muted" style="margin:0"></p>
+    <div class="row">
+      <button type="button" id="delCancel" class="btn">Batal</button>
+      <button type="button" id="delConfirm" class="btn danger">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<script src="/vendor/face-api.js"></script>
+<script src="/js/faceDetect.js"></script>
+<script src="/js/chat.js"></script>
+</body>
+</html>

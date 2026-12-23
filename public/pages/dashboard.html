@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - Emotion Sense</title>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/common.js"></script>
+</head>
+<body>
+<div id="app-header"></div>
+<main class="container">
+  <h1 class="page-title">Dashboard</h1>
+  <div class="cards" id="summary"></div>
+  <div class="grid-2">
+    <section class="section glass"><div class="section-head"><h2>Distribusi emosi</h2></div><div class="chart-box"><canvas id="donut"></canvas></div><p id="donutEmpty" class="empty-state hidden">Belum ada data.</p></section>
+    <section class="section glass">
+      <div class="section-head"><h2>Tren emosi</h2><div class="seg" id="range"><button data-days="7" class="on" type="button">7 hari</button><button data-days="30" type="button">30 hari</button></div></div>
+      <div class="chart-box"><canvas id="trend"></canvas></div>
+    </section>
+  </div>
+  <section class="section glass">
+    <div class="section-head">
+      <h2>Riwayat analisis</h2>
+      <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+        <select id="filter" aria-label="Filter emosi" style="width:auto"></select>
+        <a class="btn small" href="/api/dashboard/export.csv" download>Ekspor CSV</a>
+      </div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Foto</th><th>Tanggal</th><th>Emosi</th><th>Confidence</th><th>Komentar</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p id="rowsEmpty" class="empty-state hidden">Belum ada riwayat. Kirim foto di halaman Chat untuk memulai.</p>
+    <div class="pager"><button id="prev" class="btn small" type="button">Sebelumnya</button><span id="pageInfo" class="muted"></span><button id="next" class="btn small" type="button">Berikutnya</button></div>
+  </section>
+  <section id="adminPanel" class="hidden"></section>
+</main>
+<script src="/vendor/chart.umd.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
